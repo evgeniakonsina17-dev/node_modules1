@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учёт электрооборудования — ЭнергоСеть</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h1>Вход в систему</h1>
+    <p class="subtitle">Учёт электрооборудования и ТО</p>
+    <input id="loginInput" placeholder="Логин">
+    <input id="passwordInput" type="password" placeholder="Пароль">
+    <button id="loginBtn" class="btn btn-primary btn-block">Войти</button>
+    <button id="cancelLoginBtn" class="btn btn-ghost btn-block" style="margin-top: 10px;">Отмена</button>
+    <p id="loginError" class="error-text" style="text-align: center; margin-top: 15px;"></p>
+    <p class="hint" style="text-align: center; color: #6b7280; font-weight: normal; font-size: 13px; margin-top: 15px; line-height: 1.6;">
+      Админ: admin / admin123<br>
+      Работник: rabotnik / 123<br>
+      Гость: guest / guest123
+    </p>
+  </div>
+</div>
+
+<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+<div id="appScreen" class="app-screen hidden">
+  
+  <header class="header">
+    <div>
+      <h1>Учёт электрооборудования и ТО</h1>
+      <p class="subtitle">Филиал «Южные электрические сети»</p>
+    </div>
+    <div class="header-right">
+      <span id="userLabel" class="user-label"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Выйти</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab tab-guest active" data-tab="about">О компании</button>
+    <button class="tab tab-guest" data-tab="photos">Фотогалерея</button>
+    <button class="tab tab-guest" data-tab="help-guest">Помощь и контакты</button>
+    
+    <button class="tab tab-system hidden" data-tab="equipment">Оборудование</button>
+    <button class="tab tab-system hidden" data-tab="to">Техническое обслуживание</button>
+    <button class="tab tab-system hidden" data-tab="stats">Отчёты</button>
+    <button class="tab tab-system hidden" data-tab="help-system">Помощь (Система)</button>
+  </nav>
+
+  <!-- ВКЛАДКА: О КОМПАНИИ -->
+  <section id="tab-about" class="tab-content">
+    <div class="table-wrap" style="padding: 40px; line-height: 1.8;">
+      <h2 style="color: var(--violet); margin-bottom: 20px;">О компании</h2>
+      <p>Филиал «Южные электрические сети» является региональным подразделением крупной энергетической компании Юга России. Основной деятельностью организации является передача и распределение электрической энергии потребителям, а также технологическое присоединение к электрическим сетям новых объектов промышленного и бытового назначения.</p>
+      
+      <h3 style="color: var(--violet); margin: 25px 0 15px;">Руководство</h3>
+      <ul style="margin-left: 20px; margin-bottom: 20px;">
+        <li><b>Директор филиала:</b> Волков Дмитрий Андреевич</li>
+        <li><b>Главный инженер:</b> Соколов Артем Викторович</li>
+        <li><b>Заместитель директора по развитию:</b> Морозова Анна Сергеевна</li>
+      </ul>
+
+      <h3 style="color: var(--violet); margin: 25px 0 15px;">Подразделения и сотрудники</h3>
+      <ul style="margin-left: 20px; margin-bottom: 20px;">
+        <li><b>Центральный РЭС:</b> Павлов Егор Олегович (начальник), Крылов Максим Игоревич (инженер)</li>
+        <li><b>Северный РЭС:</b> Лебедев Игорь Владимирович (начальник), Зайцев Никита Денисович (электромонтер)</li>
+        <li><b>Южный РЭС:</b> Орлов Александр Петрович (начальник), Романов Виктор Алексеевич (мастер участка)</li>
+      </ul>
+      <p>Общая численность персонала филиала составляет более 200 человек. В зоне ответственности организации находятся трансформаторные подстанции, распределительные пункты и линии электропередачи различных классов напряжения.</p>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА: ФОТОГАЛЕРЕЯ -->
+  <section id="tab-photos" class="tab-content hidden">
+    <div class="table-wrap" style="padding: 40px;">
+      <h2 style="color: var(--violet); margin-bottom: 20px;">Фотогалерея филиала</h2>
+      <p style="margin-bottom: 20px;">В данном разделе представлены фотографии, иллюстрирующие деятельность компании: работа на подстанциях, обслуживание линий электропередачи и современное оборудование.</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div style="text-align: center;">
+          <img src="photo1.jpg" alt="Подстанция" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
+          <p><b>Работа на трансформаторной подстанции</b></p>
+        </div>
+        <div style="text-align: center;">
+          <img src="photo2.jpg" alt="ЛЭП" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
+          <p><b>Обслуживание высоковольтных линий электропередачи</b></p>
+        </div>
+        <div style="text-align: center;">
+          <img src="photo3.jpg" alt="Сотрудники" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
+          <p><b>Сотрудники ремонтной бригады</b></p>
+        </div>
+        <div style="text-align: center;">
+          <img src="photo4.jpg" alt="Диспетчерская" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 10px;">
+          <p><b>Диспетчерская служба предприятия</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВКЛАДКА: ПОМОЩЬ ДЛЯ ГОСТЯ -->
+  <section id="tab-help-guest" class="tab-content hidden">
+    <div class="table-wrap" style="padding: 40px; line-height: 1.8;">
+      <h2 style="color: var(--violet); margin-bottom: 20px;">Помощь и контакты</h2>
+      <p>Для того чтобы получить доступ к системе учёта оборудования и просмотра внутренних данных, вам необходимо авторизоваться под своей учетной записью. В случае возникновения проблем обратитесь к администратору системы.</p>
+      
+      <h3 style="color: var(--violet); margin: 25px 0 15px;">Связаться с нами:</h3>
+      <ul style="margin-left: 20px;">
+        <li><b>Адрес:</b> г. Краснодар, ул. Энергетиков, д. 15</li>
+        <li><b>Телефон:</b> 8 (800) 555-35-35</li>
+        <li><b>Электронная почта:</b> info@yug-energo.ru</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== СИСТЕМНЫЕ ВКЛАДКИ ========== -->
+  <section id="tab-equipment" class="tab-content hidden">
+    <div class="toolbar">
+      <input id="searchInput" class="input" placeholder="Поиск по наименованию">
+      <select id="filterType" class="input">
+        <option value="">Все типы</option>
+        <option>Трансформатор</option>
+        <option>Счётчик</option>
+        <option>Линия электропередачи</option>
+        <option>Распределительный пункт</option>
+      </select>
+      <select id="filterStatus" class="input">
+        <option value="">Все статусы</option>
+        <option>В работе</option>
+        <option>На ТО</option>
+        <option>Списано</option>
+      </select>
+      <button id="resetFilters" class="btn btn-ghost">Сбросить</button>
+      <div class="toolbar-spacer"></div>
+      <button id="addBtn" class="btn btn-primary hidden">+ Добавить</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="equipmentTable">
+        <thead>
+          <tr>
+            <th data-sort="КодОборудования">Код</th>
+            <th data-sort="Наименование">Наименование</th>
+            <th data-sort="Тип">Тип</th>
+            <th data-sort="ДатаУстановки">Дата установки</th>
+            <th data-sort="Подразделение">Подразделение</th>
+            <th data-sort="Ответственный">Ответственный</th>
+            <th data-sort="Статус">Статус</th>
+            <th data-sort="ДатаСледующегоТО">Следующее ТО</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="footer-info"><span id="countLabel">Всего записей: 0</span></div>
+  </section>
+
+  <section id="tab-to" class="tab-content hidden">
+    <div class="toolbar">
+      <div class="toolbar-spacer"></div>
+      <button id="addTOBtn" class="btn btn-primary hidden">+ Добавить запись ТО</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="toTable">
+        <thead>
+          <tr><th>Код</th><th>Оборудование</th><th>Дата ТО</th><th>Вид работ</th><th>Исполнитель</th><th>Стоимость (руб.)</th><th>Действия</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-stats" class="tab-content hidden">
+    <div class="stats-grid" id="statsGrid"></div>
+  </section>
+
+  <section id="tab-help-system" class="tab-content hidden">
+    <div class="table-wrap" style="padding: 40px; line-height: 1.8;">
+      <h2 style="color: var(--violet); margin-bottom: 20px;">Руководство по работе с системой</h2>
+      
+      <h3 style="color: var(--violet); margin: 20px 0 10px;">1. Просмотр оборудования</h3>
+      <p>На вкладке «Оборудование» отображается таблица. Вы можете использовать поиск и фильтры для быстрого нахождения нужной техники. Если дата ТО просрочена, строка подсвечивается красным.</p>
+      
+      <h3 style="color: var(--violet); margin: 20px 0 10px;">2. Работа с записями</h3>
+      <p><b>Для Работника:</b> в колонке «Действия» доступна кнопка «Сменить статус». Вы можете перевести оборудование в статус «В работе», «На ТО» или «Списано».</p>
+      <p><b>Для Администратора:</b> доступны кнопки добавления новой техники, редактирования и удаления записей. А также просмотр полной статистики на вкладке «Отчёты».</p>
+      
+      <h3 style="color: var(--violet); margin: 20px 0 10px;">3. Журнал ТО</h3>
+      <p>На вкладке «Техническое обслуживание» отображается история ремонтов. Здесь фиксируется, кто и когда проводил обслуживание конкретного оборудования, а также стоимость работ.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- МОДАЛЬНЫЕ ОКНА -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="modalTitle">Добавить оборудование</h2>
+    <div class="form-grid">
+      <label>Наименование <input id="f_name" class="input"></label>
+      <label>Тип
+        <select id="f_type" class="input">
+          <option>Трансформатор</option><option>Счётчик</option><option>Линия электропередачи</option><option>Распределительный пункт</option>
+        </select>
+      </label>
+      <label>Дата установки <input id="f_date" type="date" class="input"></label>
+      <label>Подразделение <select id="f_dept" class="input"></select></label>
+      <label>Ответственный <input id="f_resp" class="input"></label>
+      <label>Статус
+        <select id="f_status" class="input"><option>В работе</option><option>На ТО</option><option>Списано</option></select>
+      </label>
+      <label>Дата следующего ТО <input id="f_nextto" type="date" class="input"></label>
+    </div>
+    <p id="formError" class="error-text"></p>
+    <div class="modal-actions">
+      <button id="cancelBtn" class="btn btn-ghost">Отмена</button>
+      <button id="saveBtn" class="btn btn-primary">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="statusModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Изменить статус</h2>
+    <p id="statusEqName" style="margin-bottom: 15px; font-weight: bold; color: var(--violet);"></p>
+    <input type="hidden" id="statusEqId">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;">
+      Новый статус:
+      <select id="newStatusSelect" class="input">
+        <option value="В работе">В работе</option><option value="На ТО">На ТО</option><option value="Списано">Списано</option>
+      </select>
+    </label>
+    <div class="modal-actions">
+      <button id="cancelStatusBtn" class="btn btn-ghost">Отмена</button>
+      <button id="saveStatusBtn" class="btn btn-primary">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Добавить запись в журнал ТО</h2>
+    <div class="form-grid">
+      <label>Оборудование <select id="to_equip" class="input"></select></label>
+      <label>Дата ТО <input id="to_date" type="date" class="input"></label>
+      <label>Вид работ <input id="to_work" class="input" placeholder="Например: Замена изоляции"></label>
+      <label>Исполнитель <input id="to_exec" class="input"></label>
+      <label>Стоимость (руб.) <input id="to_cost" type="number" class="input" value="0"></label>
+    </div>
+    <div class="modal-actions">
+      <button id="cancelTOBtn" class="btn btn-ghost">Отмена</button>
+      <button id="saveTOBtn" class="btn btn-primary">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

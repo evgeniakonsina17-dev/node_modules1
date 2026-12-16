@@ -1,0 +1,221 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --violet: #6b46c1;
+  --violet-hover: #553c9a;
+  --violet-soft: #ede9fe;
+  --violet-light: #f5f3ff;
+  --card: #ffffff;
+  --text: #1f1f2e;
+  --text-muted: #6b7280;
+  --border: #e5e3ef;
+  --green: #10b981;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --gray: #9ca3af;
+  --violet-grad-start: #8b5cf6;
+  --violet-grad-end: #d946ef;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-image: url('bg.jpg'); 
+  background-size: cover; 
+  background-position: center; 
+  background-attachment: fixed;
+  color: var(--text); 
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ===== ЭКРАН ВХОДА (белый) ===== */
+.login-screen {
+  position: fixed; inset: 0;
+  background: rgba(31, 31, 46, 0.85); 
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+
+.login-card {
+  background: rgba(235, 220, 255, 0.95); 
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(107, 70, 193, 0.4); 
+  width: 360px;
+  text-align: center;
+  animation: fadeUp 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.login-card h1 { font-size: 22px; margin-bottom: 6px; color: var(--violet); }
+.subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+
+.login-card input {
+  width: 100%; padding: 12px 14px; margin-bottom: 12px; border: 1.5px solid var(--border);
+  border-radius: 10px; font-size: 14px; background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.login-card input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.15); }
+
+/* ===== КНОПКИ ===== */
+.btn {
+  border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px;
+  font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+}
+.btn-primary { background: linear-gradient(135deg, var(--violet-grad-start), var(--violet-grad-end)); color: #fff; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
+.btn-primary:hover { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-block { width: 100%; }
+
+.btn-ghost { background: var(--violet-soft); color: var(--violet); border: 1.5px solid var(--violet); }
+.btn-ghost:hover { background: #ddd6fe; }
+.btn-small { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.btn-danger { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3); }
+.btn-danger:hover { background: #dc2626; }
+.btn-edit { background: var(--violet-soft); color: var(--violet); }
+.btn-edit:hover { background: #ddd6fe; }
+
+/* ===== ОСНОВНОЙ ЭКРАН ===== */
+.app-screen { padding: 20px 30px; animation: fadeUp 0.3s ease; }
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; background: linear-gradient(135deg, var(--violet), var(--violet-hover));
+  color: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+.header h1 { font-size: 20px; }
+.header .subtitle { color: #e9d5ff; margin-bottom: 0; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.user-label { background: rgba(255, 255, 255, 0.2); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+
+/* ===== ВКЛАДКИ (нежно-фиолетовые) ===== */
+.tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
+.tab {
+  background: var(--violet-soft); 
+  color: var(--violet);
+  border: none; padding: 10px 16px; font-size: 14px;
+  font-weight: 600; cursor: pointer; border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); transition: all 0.2s ease;
+}
+.tab:hover { background: #ddd6fe; }
+.tab.active { background: linear-gradient(135deg, var(--violet-grad-start), var(--violet-grad-end)); color: #fff; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
+
+/* ===== ИНСТРУМЕНТЫ И ТАБЛИЦА ===== */
+.toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.toolbar-spacer { flex: 1; }
+.input { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--violet-soft); color: var(--text); }
+.input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.15); }
+
+/* Тёмное стекло для таблиц */
+.table-wrap { 
+  background: rgba(35, 35, 45, 0.75);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px; 
+  overflow: hidden; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+  color: #ffffff;
+}
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table thead th { 
+  background: #8205a8; /* Новый глубокий тёмно-фиолетовый */
+  color: #e9d5ff; 
+  text-align: left; 
+  padding: 14px 12px; 
+  font-weight: 700; 
+  cursor: pointer; 
+}
+.table tbody td { 
+  padding: 12px; 
+  border-top: 1px solid rgba(255, 255, 255, 0.1); 
+  color: #ffffff; 
+}
+.table tbody tr { 
+  background: rgba(255, 255, 255, 0.08); 
+  transition: background 0.15s ease; 
+}
+.table tbody tr:hover { background: rgba(139, 92, 246, 0.25); }
+.table tbody tr.overdue { background: rgba(239, 68, 68, 0.15); }
+.table tbody tr.overdue:hover { background: rgba(239, 68, 68, 0.25); }
+
+/* ===== БЕЙДЖИ ===== */
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-work { background: var(--green); color: #fff; }
+.badge-to { background: #ffedd5; color: #1f1f2e; border: 1px solid #fdba74; }
+.badge-off { background: var(--gray); color: #fff; }
+.badge-overdue { background: var(--red); color: #fff; }
+
+/* ===== НИЗ ===== */
+.footer-info { margin-top: 14px; font-size: 13px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+
+/* ===== МОДАЛЬНЫЕ ОКНА (НЕЖНО-ФИОЛЕТОВЫЕ) ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.65);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: rgba(235, 220, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 26px;
+  width: 560px;
+  max-width: 92vw;
+  box-shadow: 0 20px 60px rgba(107, 70, 193, 0.5);
+  animation: fadeUp 0.25s ease;
+  color: var(--text);
+}
+
+.modal-card h2 { color: var(--violet); margin-bottom: 18px; font-size: 19px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.form-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4b5563; font-weight: 600; }
+
+.modal-card .input,
+.modal-card select,
+.modal-card input {
+  background: #ffffff;
+  color: var(--text);
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.modal-card .input:focus,
+.modal-card select:focus,
+.modal-card input:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.2);
+}
+
+#statusEqName { color: var(--violet); font-weight: bold; margin-bottom: 15px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.error-text { color: var(--red); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+/* ===== ОТЧЁТЫ (НЕЖНО-ФИОЛЕТОВЫЕ КАРТОЧКИ) ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+.stat-card { 
+  background: rgba(235, 220, 255, 0.92); 
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 14px; 
+  padding: 22px; 
+  box-shadow: 0 10px 30px rgba(107, 70, 193, 0.4); 
+  transition: transform 0.2s ease, box-shadow 0.2s ease; 
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6); }
+.stat-card .value { font-size: 32px; font-weight: 800; color: var(--violet); }
+.stat-card .label { font-size: 13px; color: #4b5563; margin-top: 6px; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
